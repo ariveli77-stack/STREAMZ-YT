@@ -1,0 +1,20 @@
+STREAM'Z - version mobile (Android 7 a Android 16)
+
+Le projet est prepare pour Android recent : Capacitor 8, compileSdk/targetSdk 36 (Android 16), minSdk 24 (Android 7),
+affichage bord a bord (edge-to-edge), picture-in-picture natif, icone adaptative Stream'z.
+
+1) Obtenir l'APK (sans installer Android Studio)
+   - Cree un depot GitHub et envoie TOUT le contenu de ce dossier (y compris le dossier .github).
+   - Onglet Actions > "StreamZ APK" > Run workflow, puis telecharge l'artefact "StreamZ-apk" (app-debug.apk).
+   - Sur le telephone : ouvre l'APK et autorise "Installer des applications inconnues".
+
+2) Ou le construire sur ton PC (Node 22+, Java 21, Android Studio/SDK 36) :
+   npm install
+   npx cap add android
+   node scripts/patch-android.js
+   npx cap sync android
+   cd android && ./gradlew assembleDebug      (APK : android/app/build/outputs/apk/debug/)
+
+Code source : www/ = interface (HTML/JS, identique a la version PC et web), scripts/patch-android.js = nom, icones, PiP natif.
+La cle YouTube et le pays sont integres : www/config.js
+Pour une publication sur le Play Store il faut un APK/AAB signe (release) avec ta propre cle de signature.
